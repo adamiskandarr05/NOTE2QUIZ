@@ -62,6 +62,10 @@ These are initial test documents. Other permitted course documents can be added.
 - [Week 4 quality notebook](notebooks/week4_quality.ipynb)
 - [Week 4 data quality report](docs/week4_data_quality_report.md)
 - [Week 4 filtered passages](data/prepared_chunks_clean.jsonl)
+- [Week 5 model selection decision record](docs/week5_model_selection_decision_record.md)
+- [Week 5 test items](evaluation/week5_private_eval.json)
+- [Week 5 evaluation results](evaluation/week5_evaluation_results.csv)
+- [Week 5 model selection notebook](notebooks/week5_model_selection.ipynb)
 
 ## Weekly progress
 
@@ -71,6 +75,14 @@ These are initial test documents. Other permitted course documents can be added.
 | W2 | Requirements, evaluation and design | Requirements, evaluation criteria, architecture and decisions | Complete |
 | W3 | PDF data preparation | Notebook, inventory, diagram, decisions and prepared exports | Complete |
 | W4 | Data quality review | Notebook, filtered passages, checks, coverage and report | Complete |
+| W5 | Model selection | Decision record, 10 test items, results and notebook | Complete, decision is HOLD |
 
 Lab 4 puts question generation on hold because the Python PDF text needs repair. The [21 filtered teamwork passages](data/prepared_chunks_clean.jsonl) and matching [notebook file](data/chunks_clean.pkl) are for inspection. After repair, later work should use the rerun Week 4 files, not the original Week 3 data. See the Week 4 report.
 
+Lab 5 tested Gemini 3.5 Flash-Lite and Qwen3 4B on the same 10 practice items. Both scored 8/10, below the 9/10 limit, so the decision is HOLD. Gemini is preferred for further testing only. See the [Week 5 decision record](docs/week5_model_selection_decision_record.md).
+
+Still to do:
+
+- Stop the model from following instructions written inside notes, and improve exact quotes (Topic 6).
+- Repair the joined words in the Python PDF text and rerun the Week 4 checks.
+- Run the same 10 items again before choosing a model for the app.
