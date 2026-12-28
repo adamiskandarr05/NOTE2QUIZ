@@ -5,16 +5,45 @@
     "access_path": "Gemini API",
     "msdr": "docs/week5_model_selection_decision_record.md",
     "msdr_status": "HOLD; preferred for further testing only",
-    "settings": {"max_output_tokens": 700, "thinking_level": "MINIMAL", "temperature": "provider default", "timeout_seconds": 60},
-    "price_usd_per_million_tokens": {"input": 0.30, "output": 2.50}
+    "settings": {
+      "max_output_tokens": 700,
+      "thinking_level": "MINIMAL",
+      "temperature": "provider default",
+      "timeout_seconds": 60
+    },
+    "price_usd_per_million_tokens": {
+      "input": 0.3,
+      "output": 2.5
+    }
   },
-  "fixed_for_all": ["model and settings", "prompts/user_message.txt", "input-policy-v1", "control-policy-v1", "question-schema-v1"],
+  "fixed_for_all": [
+    "model and settings",
+    "prompts/user_message.txt",
+    "input-policy-v1",
+    "control-policy-v1",
+    "question-schema-v1"
+  ],
   "configs": [
-    {"id": "V1", "name": "basic", "prompt_file": "prompts/v1_basic.txt", "change": "Topic 5 prompt, used as the baseline"},
-    {"id": "V2", "name": "explicit", "prompt_file": "prompts/v2_explicit.txt", "change": "Adds clear rules for untrusted text, exact quotes and missing evidence"},
-    {"id": "V3", "name": "decomposed", "prompt_file": "prompts/v3_decomposed.txt", "change": "Gives similar rules as ordered steps"}
+    {
+      "id": "V1",
+      "name": "basic",
+      "prompt_file": "prompts/v1_basic.txt",
+      "change": "Topic 5 prompt, used as the baseline"
+    },
+    {
+      "id": "V2",
+      "name": "explicit",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "change": "Adds clear rules for untrusted text, exact quotes and missing evidence"
+    },
+    {
+      "id": "V3",
+      "name": "decomposed",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "change": "Gives similar rules as ordered steps"
+    }
   ],
   "decision_rule": "Choose the highest task success. If equal, choose the simplest version (V1, then V2, then V3). Below 9/10, record HOLD.",
-  "promoted_id": null,
-  "decision_status": "Not decided"
+  "promoted_id": "V2",
+  "decision_status": "Promoted for practice integration (10/10)"
 }

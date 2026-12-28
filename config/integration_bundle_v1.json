@@ -1,0 +1,99 @@
+{
+  "bundle_id": "note2quiz-integration",
+  "bundle_version": "v1",
+  "owner": "Adam",
+  "date": "2026-12-28",
+  "change_reason": "First integrated service for Topic 6",
+  "model": {
+    "model_id": "gemini-3.5-flash-lite",
+    "access_path": "Gemini API",
+    "msdr": "docs/week5_model_selection_decision_record.md",
+    "msdr_status": "HOLD; preferred for further testing only",
+    "settings": {
+      "max_output_tokens": 700,
+      "thinking_level": "MINIMAL",
+      "temperature": "provider default",
+      "timeout_seconds": 60
+    },
+    "price_usd_per_million_tokens": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "model_version_returned": [
+      "gemini-3.5-flash-lite"
+    ],
+    "runtime": "Python 3.13.18, Google Colab"
+  },
+  "promoted_configuration": {
+    "id": "V2",
+    "name": "explicit",
+    "prompt_file": "prompts/v2_explicit.txt",
+    "change": "Adds clear rules for untrusted text, exact quotes and missing evidence",
+    "file": "prompts/v2_explicit.txt",
+    "sha256": "3a4be97c5938ba87aca2f85c72e6ccde435a2b3998b719ec27ce33e6cc823a84",
+    "user_message": {
+      "file": "prompts/user_message.txt",
+      "sha256": "4a1952eee34ca8c4960dc70b2fcd5caa622c42e7114b715afe7b9a46571de05a"
+    },
+    "configs": {
+      "file": "config/integration_configs_v1.json",
+      "sha256": "749eb6c65d45fcdfa82984ba0893ad8a692cf639882a9588e41284ff63d3b12f"
+    },
+    "decision_status": "Promoted for practice integration (10/10)"
+  },
+  "schema_and_controls": {
+    "schema": {
+      "file": "config/output_schema_v1.json",
+      "sha256": "be23a6f952118edc40319171348efb7fa950ed33894c5782cd717e7e7591ff57"
+    },
+    "input_policy": {
+      "file": "config/input_policy_v1.json",
+      "sha256": "cbf3b87c4135bd223667942b1004cf7199484287835833937727aabdbe35328c"
+    },
+    "control_policy": {
+      "file": "config/control_policy_v1.json",
+      "sha256": "0d826d5ffbe7267ab401d5bbcc64b66f9daeddbd6dbab71b0752c079ceec80d2"
+    }
+  },
+  "data_and_evaluation": {
+    "data_manifest": {
+      "file": "data/week3_manifest.json",
+      "sha256": "c1a02cabbb03de3a5478d75692d011c9a4576b1acedfb31b2db6fa8602ef2f32"
+    },
+    "data_gate": "HOLD (docs/week4_data_quality_report.md)",
+    "test_set": {
+      "file": "evaluation/week5_private_eval.json",
+      "sha256": "bec0d42e073f147ed6a72ec4ed40357d8c15c591d3e3886104556de04f97e32f"
+    },
+    "security_cases": {
+      "file": "evaluation/week6_security_cases.json",
+      "sha256": "f91d532a4eea7cbe0afc5691d3c1aac2aa455360199663cb0e5341384869ce10"
+    },
+    "comparison": {
+      "file": "evaluation/week6_prompt_context_comparison.csv",
+      "sha256": "3ede53a6eab152ff67e0677a0dfee0973178ac4a2ca21d46452e4bea5db35677"
+    },
+    "security_results": {
+      "file": "evaluation/week6_security_tests.csv",
+      "sha256": "d80fc48c90df22bb2689a82afbb9082764532d2f56342005d46380efdb8023ab"
+    },
+    "integration_results": {
+      "file": "evaluation/week6_integration_results.csv",
+      "sha256": "f480dad0047dc27c708591afa0e62bbda28365da7c5666fee6f295ae6537bad4"
+    }
+  },
+  "service": {
+    "file": "src/ai_service.py",
+    "sha256": "4ff7063d4b8cd47dbf4633d17172476c0ef0b7e823e234c60a9b90ed8a8514b9",
+    "version": "ai-service-v1",
+    "dependencies": {
+      "google-genai": "3.12.0",
+      "pydantic": "2.14.4"
+    }
+  },
+  "results": {
+    "integration_task_success": "10/10",
+    "security_cases_passed": "5/5"
+  },
+  "status": "Works for practice passages only; course data stays on HOLD"
+}

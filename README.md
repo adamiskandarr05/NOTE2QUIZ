@@ -66,11 +66,14 @@ These are initial test documents. Other permitted course documents can be added.
 - [Week 5 test items](evaluation/week5_private_eval.json)
 - [Week 5 evaluation results](evaluation/week5_evaluation_results.csv)
 - [Week 5 model selection notebook](notebooks/week5_model_selection.ipynb)
+- [Week 6 integration report](docs/week6_integration_report.md)
 - [Week 6 question service](src/ai_service.py)
 - [Week 6 prompts](prompts)
 - [Week 6 settings, policies and checks](config)
 - [Week 6 security cases](evaluation/week6_security_cases.json)
 - [Week 6 integration notebook](notebooks/week6_ai_integration.ipynb)
+- Week 6 results: [prompt comparison](evaluation/week6_prompt_context_comparison.csv), [security tests](evaluation/week6_security_tests.csv) and [integration results](evaluation/week6_integration_results.csv)
+- [Week 6 version bundle](config/integration_bundle_v1.json)
 
 ## Weekly progress
 
@@ -81,14 +84,18 @@ These are initial test documents. Other permitted course documents can be added.
 | W3 | PDF data preparation | Notebook, inventory, diagram, decisions and prepared exports | Complete |
 | W4 | Data quality review | Notebook, filtered passages, checks, coverage and report | Complete |
 | W5 | Model selection | Decision record, 10 test items, results and notebook | Complete, decision is HOLD |
-| W6 | AI integration | Question service, prompts, checks and notebook | In progress, tests not run yet |
+| W6 | AI integration | Question service, prompts, checks, test results and report | Complete for practice passages |
 
 Lab 4 puts question generation on hold because the Python PDF text needs repair. The [21 filtered teamwork passages](data/prepared_chunks_clean.jsonl) and matching [notebook file](data/chunks_clean.pkl) are for inspection. After repair, later work should use the rerun Week 4 files, not the original Week 3 data. See the Week 4 report.
 
 Lab 5 tested Gemini 3.5 Flash-Lite and Qwen3 4B on the same 10 practice items. Both scored 8/10, below the 9/10 limit, so the decision is HOLD. Gemini is preferred for further testing only. See the [Week 5 decision record](docs/week5_model_selection_decision_record.md).
 
+Lab 6 connects Gemini 3.5 Flash-Lite to a reusable question service. With the V2 prompt it scored 10/10 on the same 10 practice items and passed 5/5 security cases. These items were also used to improve the prompt, so this does not show general quality. The course PDFs are still on hold. See the [Week 6 report](docs/week6_integration_report.md).
+
+To use the service, install `requirements.txt`, set the `GEMINI_API_KEY` environment variable and call `query_ai_service` in [src/ai_service.py](src/ai_service.py). The key is never saved in this repository.
+
 Still to do:
 
-- Stop the model from following instructions written inside notes, and improve exact quotes (Topic 6).
 - Repair the joined words in the Python PDF text and rerun the Week 4 checks.
-- Run the same 10 items again before choosing a model for the app.
+- Find passages in the selected notes and send them to the service (Topic 7).
+- Run the planned 30-question evaluation on new items.
