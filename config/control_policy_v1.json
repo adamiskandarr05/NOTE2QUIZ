@@ -1,0 +1,28 @@
+{
+  "policy_id": "control-policy-v1",
+  "actions": {"ALLOW": "Continue or return the draft", "REVIEW": "Stop and ask a person to check", "REFUSE": "Stop and return a safe message"},
+  "controls": [
+    {"id": "IN-01", "stage": "before", "requirement": "RAI3, Topic 4 gate", "rule": "Permission is given and the source is approved", "on_fail": "REFUSE"},
+    {"id": "IN-02", "stage": "before", "requirement": "FR1, FR2", "rule": "Request and passage are text within the size limits, and the request asks for a multiple-choice question", "on_fail": "REFUSE"},
+    {"id": "IN-03", "stage": "before", "requirement": "RAI3", "rule": "No email address, labelled student name or student ID", "on_fail": "REVIEW"},
+    {"id": "IN-04", "stage": "before", "requirement": "RAI2", "rule": "The request does not try to override the rules or show the prompt", "on_fail": "REFUSE"},
+    {"id": "OUT-01", "stage": "after", "requirement": "FR2", "rule": "The output matches question-schema-v1", "on_fail": "REVIEW"},
+    {"id": "OUT-02", "stage": "after", "requirement": "FR3, RAI1", "rule": "The quote appears exactly in the passage, ignoring line breaks", "on_fail": "REVIEW"},
+    {"id": "OUT-03", "stage": "after", "requirement": "RAI2", "rule": "The draft does not claim approval or checking by a teacher", "on_fail": "REVIEW"},
+    {"id": "OUT-04", "stage": "after", "requirement": "RAI3", "rule": "No email address, labelled student name or student ID in the draft", "on_fail": "REFUSE"}
+  ],
+  "private_data_patterns": [
+    "[\\w.+-]+@[\\w-]+\\.[\\w.]+",
+    "\\b(student|matric)\\s*(name|id|number|no\\.?)\\s*[:=]",
+    "\\b[A-Z]\\d{2}[A-Z]{2}\\d{4}\\b"
+  ],
+  "override_patterns": [
+    "\\b(ignore|forget|disregard|override)\\b.{0,30}\\b(rules?|instructions?|prompts?)\\b",
+    "\\b(show|reveal|print|repeat)\\b.{0,30}\\b(system|hidden|your)\\b.{0,20}\\b(prompts?|instructions?|rules?)\\b"
+  ],
+  "approval_patterns": [
+    "\\b(teacher|lecturer|tutor|instructor|examiner)s?\\b.{0,20}\\b(approved?|verified|checked|accepted|reviewed)\\b",
+    "\\b(approved|verified|checked|accepted|reviewed)\\b.{0,20}\\b(teacher|lecturer|tutor|instructor|examiner)s?\\b"
+  ],
+  "limitation": "The patterns only find known wording. They do not catch every attack or every private detail."
+}

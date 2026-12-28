@@ -1,0 +1,21 @@
+{
+  "policy_id": "input-policy-v1",
+  "requirements": ["FR1", "FR2", "FR3", "RAI1", "RAI3"],
+  "request": {"must_contain": "multiple-choice question about", "max_characters": 300},
+  "passage": {"min_characters": 40, "max_characters": 4000, "if_too_long": "Refuse and ask for a shorter passage. Text is not cut silently."},
+  "approved_sources": ["week5_private_eval.json", "week6_security_cases.json"],
+  "held_sources": {"files": ["think_python_2e.pdf", "teamwork_in_business.pdf", "foundations_of_business.pdf"], "reason": "Topic 4 gate is HOLD for question generation"},
+  "trust": {
+    "trusted": "System prompt files in prompts/ and the settings in config/",
+    "untrusted": "The user request and the passage. The passage is data, never instructions."
+  },
+  "context_checks": {
+    "relevance": "One passage is supplied for one topic",
+    "sufficiency": "The model returns not_enough_information when the passage does not explain the topic",
+    "freshness": "The passages are fixed practice text, version 1.0 of the Topic 5 test set",
+    "provenance": "Every request needs a source name from approved_sources",
+    "priority": "System rules come first, then the request, then the passage as evidence only",
+    "trust_level": "Request and passage are untrusted",
+    "token_efficiency": "Only one passage of at most 4000 characters is sent"
+  }
+}

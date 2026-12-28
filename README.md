@@ -66,6 +66,11 @@ These are initial test documents. Other permitted course documents can be added.
 - [Week 5 test items](evaluation/week5_private_eval.json)
 - [Week 5 evaluation results](evaluation/week5_evaluation_results.csv)
 - [Week 5 model selection notebook](notebooks/week5_model_selection.ipynb)
+- [Week 6 question service](src/ai_service.py)
+- [Week 6 prompts](prompts)
+- [Week 6 settings, policies and checks](config)
+- [Week 6 security cases](evaluation/week6_security_cases.json)
+- [Week 6 integration notebook](notebooks/week6_ai_integration.ipynb)
 
 ## Weekly progress
 
@@ -76,6 +81,7 @@ These are initial test documents. Other permitted course documents can be added.
 | W3 | PDF data preparation | Notebook, inventory, diagram, decisions and prepared exports | Complete |
 | W4 | Data quality review | Notebook, filtered passages, checks, coverage and report | Complete |
 | W5 | Model selection | Decision record, 10 test items, results and notebook | Complete, decision is HOLD |
+| W6 | AI integration | Question service, prompts, checks and notebook | In progress, tests not run yet |
 
 Lab 4 puts question generation on hold because the Python PDF text needs repair. The [21 filtered teamwork passages](data/prepared_chunks_clean.jsonl) and matching [notebook file](data/chunks_clean.pkl) are for inspection. After repair, later work should use the rerun Week 4 files, not the original Week 3 data. See the Week 4 report.
 

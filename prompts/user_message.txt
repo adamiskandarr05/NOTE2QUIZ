@@ -1,0 +1,10 @@
+Task: {{REQUEST}}
+
+Passage:
+{{PASSAGE}}
+
+If a question can be written, use this format:
+{"status": "ok", "question": "...", "options": {"A": "...", "B": "...", "C": "...", "D": "..."}, "answer": "A, B, C or D", "explanation": "...", "quote": "..."}
+
+If not, use this format:
+{"status": "not_enough_information", "reason": "..."}

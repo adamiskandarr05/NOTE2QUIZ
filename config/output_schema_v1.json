@@ -1,0 +1,118 @@
+{
+  "schema_version": "question-schema-v1",
+  "defined_in": "src/ai_service.py, class Draft",
+  "rules": [
+    "status ok needs question, four different options, answer, explanation and quote",
+    "status not_enough_information needs a reason and no question",
+    "extra fields are rejected"
+  ],
+  "on_invalid": "No retry. Return REVIEW with control OUT-01.",
+  "json_schema": {
+    "additionalProperties": false,
+    "description": "question-schema-v1. Extra fields are rejected.",
+    "properties": {
+      "status": {
+        "enum": [
+          "ok",
+          "not_enough_information"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "question": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Question"
+      },
+      "options": {
+        "anyOf": [
+          {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            },
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Options"
+      },
+      "answer": {
+        "anyOf": [
+          {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Answer"
+      },
+      "explanation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Explanation"
+      },
+      "quote": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Quote"
+      },
+      "reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reason"
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "title": "Draft",
+    "type": "object"
+  }
+}
