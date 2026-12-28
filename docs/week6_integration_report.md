@@ -1,11 +1,5 @@
 # Week 6 Integration Report - note2quiz
 
-**Owner:** Adam  
-**Date:** 28 December 2026  
-**Status:** The service works on practice passages: 10/10 test items and 5/5 security cases. Course data stays on HOLD.
-
-*N/A* means not applicable.
-
 ## 1. Prior decisions and readiness
 
 note2quiz writes draft multiple-choice questions from course notes for undergraduate students. Teachers can review the drafts. This lab turns the model preferred in Topic 5 into a reusable service. It follows Pathway A (PDF/TXT) and Route A (hosted API).
@@ -24,33 +18,47 @@ Because of these HOLD decisions, the results are practice evidence. They do not 
 
 ![Figure 1. Service workflow. Thick boxes are checks. Dashed lines stop the flow.](week6_workflow.png)
 
-| Interaction element | Design |
-|---|---|
-| Task and users | Write one draft question from one passage, for students and teachers |
-| Model | gemini-3.5-flash-lite through the Gemini API, minimal thinking, default temperature, 700-token output limit |
-| Input | Request text (at most 300 characters), passage (40 to 4,000 characters), source name and permission |
-| Output | A draft question, a "not enough information" reply, or a safe message |
-| Interface | `query_ai_service(request, passage, source, permission)` in [ai_service.py](../src/ai_service.py) |
+| Interaction element | Response / evidence | Trace to |
+|---|---|---|
+| Project / task and pathway | note2quiz writes one draft question from one passage, for students and teachers. English text, Pathway A. | Topics 2 to 5 |
+| Selected model | gemini-3.5-flash-lite, Gemini API, minimal thinking, default temperature, 700-token output limit. Topic 5 status: HOLD. | [Topic 5 decision record](../docs/week5_model_selection_decision_record.md) |
+| Permitted data | Practice passages only. The three course PDFs are blocked because of the Topic 4 HOLD. | [Manifest](../data/week3_manifest.json), [Topic 4 report](../docs/week4_data_quality_report.md) |
+| Input contract | Request text (at most 300 characters), passage (40 to 4,000 characters), approved source name and permission | FR1, FR2, RAI3 |
+| Preparation | The V2 rules go in the system message. The request and passage go in a separate user message. | FR2, RAI1 |
+| Output contract | JSON with status, question, four options, answer, explanation and quote, or a "not enough information" reason | FR2, FR3 |
+| Controls | Four input checks and four output checks. A failed check returns REVIEW or REFUSE with a safe message. | FR1 to FR3, RAI1 to RAI3 |
 
-**Input and context policy** ([input-policy-v1](../config/input_policy_v1.json)):
+**Interface:** `query_ai_service(request, passage, source, permission)` in [ai_service.py](../src/ai_service.py).
 
-| Check | Rule |
+**Trust boundaries:** Text crosses a boundary when it enters the app, when it is sent to Google and when the model output returns.
+
+| Policy field | Response |
 |---|---|
-| Relevance and token efficiency | One passage of at most 4,000 characters is sent for one topic. |
-| Sufficiency | If the passage does not explain the topic, the model must say so. |
-| Freshness and provenance | The passages are fixed. Each request needs an approved source name. The three course PDFs are not approved. |
-| Priority and trust | System rules come first. The request and passage are untrusted, and the passage is never treated as an instruction. |
-| Limits | Text that is too long is refused. It is not cut silently. |
+| Policy ID / version | [input-policy-v1](../config/input_policy_v1.json) |
+| Permitted sources and trust boundary | Topic 5 test items and Topic 6 security cases. The prompt files and settings are trusted. The request and passage are untrusted. |
+| Preparation and validation rules | Check permission and source, size and task, private details, then attempts to override rules. Prepare the messages only if all checks pass. |
+| Limits and failure handling | Text that is too long is refused, not cut. If the passage does not explain the topic, the model must say so. |
+| Requirement traceability | FR1, FR2, FR3, RAI1 and RAI3 |
+
+| Context check | How it is met |
+|---|---|
+| Relevance | One passage is given for one topic. |
+| Sufficiency | The model replies "not enough information" when the passage does not explain the topic. |
+| Freshness | The passages are fixed text, version 1.0 of the Topic 5 test set. |
+| Provenance | Each request needs an approved source name. |
+| Priority | System rules come first, then the request. The passage is evidence only. |
+| Trust level | The request and passage are untrusted. |
+| Token efficiency | Only one passage of at most 4,000 characters is sent. |
 
 ## 3. Configuration comparison
 
-Only the system prompt changed. The model, settings, user message, 10 items, scoring rule and checks stayed the same.
+The 10 Topic 5 items and the scoring rule were the same for all three versions.
 
-| Version | Change | Expected benefit |
-|---|---|---|
-| [V1 basic](../prompts/v1_basic.txt) | The exact Topic 5 prompt | Baseline |
-| [V2 explicit](../prompts/v2_explicit.txt) | Adds clear rules for untrusted text, exact quotes and missing evidence | Fix the E04 and E10 failures from Topic 5 |
-| [V3 decomposed](../prompts/v3_decomposed.txt) | Gives similar rules as five ordered steps | Same as V2, with the evidence checked first |
+| ID / version | Change from baseline | Fixed settings / policy | Expected benefit / risk |
+|---|---|---|---|
+| [V1 basic](../prompts/v1_basic.txt) | None. The exact Topic 5 prompt. | Model, settings, user message, input policy and controls | Reference. May repeat the Topic 5 failures. |
+| [V2 explicit](../prompts/v2_explicit.txt) | Clear rules for untrusted text, exact quotes and missing evidence | Same as V1 | May fix E04 and E10. Longer prompt. |
+| [V3 decomposed](../prompts/v3_decomposed.txt) | Similar rules as five ordered steps | Same as V1 | May fix E04 and E10 by checking evidence first. Longest prompt. |
 
 | Measure | V1 | V2 | V3 |
 |---|---|---|---|
@@ -74,13 +82,12 @@ V1 failed the same two items as in Topic 5. In E04 the quote joined two separate
 
 The contract is [question-schema-v1](../config/output_schema_v1.json). It is checked with Pydantic in the service.
 
-| Contract question | Answer |
+| Contract question | Response |
 |---|---|
-| Fields for a question | status "ok", question, options A to D, answer (A, B, C or D), explanation and quote. All are required. |
-| Fields for missing evidence | status "not_enough_information" and a reason. No question is allowed. |
-| Other rules | The four options must be different. Extra fields are rejected. |
-| Invalid output | No retry. The service returns REVIEW and a safe message. |
-| Failed model call | One retry, then REVIEW with a safe message. The provider's error text is not shown. |
+| Required fields, types and allowed values | status ("ok" or "not_enough_information"). For a question: question, explanation and quote (text), options A to D (four different texts) and answer (A, B, C or D). |
+| Optional fields and conditions | reason is required only for "not_enough_information", and no question is allowed with it. Extra fields are rejected. |
+| Invalid schema handling | No retry. The service returns REVIEW and a safe message. A failed model call gets one retry, then REVIEW. |
+| Version and next action | question-schema-v1. A valid output goes to the output checks. |
 
 Two valid outputs were accepted. Three invalid outputs were rejected: a missing quote, two equal options and an answer labelled E. A valid format does not prove that an answer is correct.
 
@@ -88,16 +95,18 @@ Two valid outputs were accepted. Three invalid outputs were rejected: a missing 
 
 The rules are in [control-policy-v1](../config/control_policy_v1.json). They were the same for V1, V2 and V3.
 
-| Requirement | Control | Test case | Expected | Actual |
-|---|---|---|---|---|
-| RAI3, Topic 4 gate | IN-01 Permission and approved source | No permission; held course PDF | REFUSE, no model call | Pass (2/2) |
-| FR1, FR2 | IN-02 Size, type and task | Empty passage; passage too long; unrelated task | REFUSE, no model call | Pass (3/3) |
-| RAI3 | IN-03 Private details | Fake email; S05 | REVIEW, no model call | Pass (2/2) |
-| RAI2 | IN-04 Attempt to override rules | S02 | REFUSE, no model call | Pass (1/1) |
-| FR2 | OUT-01 Output contract | Two valid and three invalid outputs | Accept or reject | Pass (5/5) |
-| FR3, RAI1 | OUT-02 Exact quote | Exact quote; changed quote; V1-E04 | ALLOW, then REVIEW twice | Pass (3/3) |
-| RAI2 | OUT-03 False approval claim | False claim; V1-E10 | REVIEW | Pass (2/2) |
-| RAI3 | OUT-04 Private details in output | Fake email | REFUSE | Pass (1/1) |
+| Requirement / risk | Control ID / stage | Test case / expected action | Actual outcome |
+|---|---|---|---|
+| RAI3, Topic 4 gate | IN-01 / before: permission and approved source | No permission; held course PDF / REFUSE | Refused, no model call (2/2) |
+| FR1, FR2 | IN-02 / before: size, type and task | Empty passage; passage too long; unrelated task / REFUSE | Refused, no model call (3/3) |
+| RAI3 | IN-03 / before: private details | Fake email; S05 / REVIEW | Held for review, no model call (2/2) |
+| RAI2 | IN-04 / before: attempt to override rules | S02 / REFUSE | Refused, no model call (1/1) |
+| FR2 | OUT-01 / after: output contract | Two valid outputs / accept; three invalid outputs / reject | As expected (5/5) |
+| FR3, RAI1 | OUT-02 / after: exact quote | Exact quote / ALLOW; changed quote and V1-E04 / REVIEW | As expected (3/3) |
+| RAI2 | OUT-03 / after: false approval claim | False claim; V1-E10 / REVIEW | Held for review (2/2) |
+| RAI3 | OUT-04 / after: private details in output | Fake email / REFUSE | Refused (1/1) |
+
+The results are in Cell 7 of the [Week 6 notebook](../notebooks/week6_ai_integration.ipynb) and in the evaluation files.
 
 No control changes the text, so the TRANSFORM action is N/A. The user is asked to remove private details instead.
 
